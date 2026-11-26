@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f7">
+  <meta name="description" content="SmileCraft Dental Care brings advanced, compassionate dentistry to New Delhi. Discover dental implants, Invisalign, smile makeovers and more.">
+  <meta property="og:title" content="SmileCraft Dental Care | New Delhi">
+  <meta property="og:description" content="Thoughtful dentistry. Confident smiles. Meet your new dental home in New Delhi.">
+  <meta property="og:type" content="website">
+  <title>SmileCraft Dental Care | Advanced Dentistry in New Delhi</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f8f7;
+      --surface: #fff;
+      --surface-soft: #edf4f2;
+      --text: #152e32;
+      --muted: #647a7b;
+      --line: #e2ece9;
+      --teal: #16796f;
+      --teal-dark: #105e57;
+      --mint: #d7eee8;
+      --blue: #dcecf2;
+      --shadow: 0 20px 55px rgb(22 57 56 / 10%);
+      --radius: 24px;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101b1d;
+      --surface: #182729;
+      --surface-soft: #203436;
+      --text: #edf7f4;
+      --muted: #a4b9b6;
+      --line: #2b4142;
+      --teal: #76cfc0;
+      --teal-dark: #9ce0d4;
+      --mint: #244442;
+      --blue: #253b43;
+      --shadow: 0 20px 55px rgb(0 0 0 / 24%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 15px/1.65 "DM Sans", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    body, button, input, select, textarea { font-family: "DM Sans", sans-serif; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid #35a99a; outline-offset: 4px; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 104px 0; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 9px;
+      margin: 0 0 15px; color: var(--teal); font-size: 11px;
+      font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .section-label::before { width: 23px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+    h2 { margin-bottom: 14px; font-size: clamp(32px, 4vw, 48px); line-height: 1.13; letter-spacing: -.055em; }
+    .section-intro { max-width: 590px; margin-bottom: 0; color: var(--muted); font-size: 16px; }
+    .section-head { max-width: 660px; margin-bottom: 42px; }
+    .button {
+      display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 22px; border: 1px solid transparent; border-radius: 999px;
+      background: var(--teal); color: #fff; font-size: 13px; font-weight: 700;
+      text-decoration: none; cursor: pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--teal-dark); box-shadow: 0 10px 24px rgb(22 121 111 / 22%); }
+    .button.outline { border-color: var(--line); background: var(--surface); color: var(--text); }
+    .button.outline:hover { border-color: var(--teal); color: var(--teal); box-shadow: none; }
+    .button svg { width: 16px; height: 16px; }
+
+    .site-header {
+      position: sticky; z-index: 20; top: 0; height: 78px;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      background: color-mix(in srgb, var(--page) 87%, transparent); backdrop-filter: blur(18px);
+    }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 14px; background: var(--mint); color: var(--teal); }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand-name { font: 800 17px/1 "Manrope", sans-serif; letter-spacing: -.06em; }
+    .brand-name span { color: var(--teal); }
+    .nav { display: flex; align-items: center; gap: clamp(17px, 2.2vw, 30px); }
+    .nav a { color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+    .nav a:hover { color: var(--teal); }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .header-actions .button { min-height: 42px; padding: 0 18px; font-size: 12px; }
+    .theme-toggle, .menu-toggle {
+      width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 50%; background: var(--surface); cursor: pointer;
+    }
+    .theme-toggle svg, .menu-toggle svg { width: 17px; height: 17px; }
+    .menu-toggle { display: none; }
+
+    .hero { position: relative; overflow: hidden; padding: 50px 0 80px; }
+    .hero::before { position: absolute; width: 520px; height: 520px; top: -190px; right: -140px; border-radius: 50%; background: radial-gradient(circle, var(--mint), transparent 68%); opacity: .8; content: ""; pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 52px; }
+    .hero-copy { padding: 18px 0 25px; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 25px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 600; }
+    .availability i { width: 7px; height: 7px; border-radius: 50%; background: #49b98d; box-shadow: 0 0 0 4px rgb(73 185 141 / 13%); }
+    .hero h1 { max-width: 600px; margin: 0 0 18px; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -.075em; }
+    .hero h1 em { color: var(--teal); font-style: normal; }
+    .hero-copy > p { max-width: 475px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .hero-proof { display: flex; align-items: center; gap: 14px; margin-top: 37px; }
+    .avatar-stack { display: flex; padding-left: 3px; }
+    .avatar-stack img { width: 34px; height: 34px; margin-left: -4px; border: 2px solid var(--page); border-radius: 50%; object-fit: cover; }
+    .proof-copy { display: grid; gap: 1px; }
+    .stars { color: #dda849; font-size: 12px; letter-spacing: .1em; }
+    .proof-copy small { color: var(--muted); font-size: 11px; }
+    .hero-visual { position: relative; min-height: 525px; display: grid; align-items: center; }
+    .hero-photo { position: absolute; inset: 12px 12px 12px 12px; overflow: hidden; border-radius: 45% 45% 26px 26px / 36% 36% 26px 26px; background: var(--blue); box-shadow: var(--shadow); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% center; }
+    .hero-photo::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(13 40 39 / 38%)); content: ""; }
+    .hero-caption { position: absolute; z-index: 1; bottom: 42px; left: 42px; color: white; }
+    .hero-caption small { display: block; opacity: .8; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-caption strong { font: 700 20px "Manrope", sans-serif; }
+    .float-card {
+      position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 17px;
+      border: 1px solid rgb(255 255 255 / 65%); border-radius: 17px; background: color-mix(in srgb, var(--surface) 88%, transparent);
+      box-shadow: 0 14px 45px rgb(28 69 67 / 13%); backdrop-filter: blur(16px); animation: float 5s ease-in-out infinite;
+    }
+    .float-card.rating { top: 65px; left: -23px; }
+    .float-card.care { right: -25px; bottom: 75px; animation-delay: -2.2s; }
+    .float-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: var(--mint); color: var(--teal); }
+    .float-icon svg { width: 20px; height: 20px; }
+    .float-card strong { display: block; font: 700 14px "Manrope", sans-serif; }
+    .float-card small { display: block; color: var(--muted); font-size: 10px; }
+    .tooth-orbit { position: absolute; z-index: 2; top: 47%; left: 50%; width: 106px; height: 106px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 65%); border-radius: 50%; background: rgb(255 255 255 / 68%); box-shadow: 0 12px 40px rgb(33 81 80 / 12%); backdrop-filter: blur(10px); transform: translate(-50%, -50%); }
+    .tooth-orbit svg { width: 59px; height: 59px; color: #4aa99b; filter: drop-shadow(0 8px 4px rgb(30 94 87 / 18%)); animation: toothTurn 8s ease-in-out infinite; }
+    .hero-spark { position: absolute; color: #77bdb1; font-size: 28px; animation: pulse 2.5s ease-in-out infinite; }
+    .spark-one { top: 20%; right: 12%; }
+    .spark-two { bottom: 21%; left: 12%; font-size: 18px; animation-delay: -.8s; }
+    .hero-bottom { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .hero-bottom p { margin: 0; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+    .partner-words { display: flex; align-items: center; gap: clamp(16px, 4vw, 55px); color: var(--muted); font: 700 13px "Manrope", sans-serif; opacity: .72; }
+
+    .trust-strip { padding: 23px 0; background: var(--teal); color: #fff; }
+    .trust-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .trust-item strong { font: 800 23px "Manrope", sans-serif; letter-spacing: -.05em; }
+    .trust-item span { max-width: 90px; font-size: 11px; line-height: 1.35; opacity: .82; }
+
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 85px; }
+    .about-visual { position: relative; min-height: 480px; }
+    .about-main { position: absolute; inset: 0 55px 35px 0; overflow: hidden; border-radius: 27px; background: var(--blue); }
+    .about-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-note { position: absolute; right: 0; bottom: 0; width: 210px; padding: 21px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+    .about-note strong { display: block; margin-bottom: 5px; font: 800 31px "Manrope", sans-serif; color: var(--teal); letter-spacing: -.06em; }
+    .about-note span { color: var(--muted); font-size: 12px; }
+    .equipment-badge { position: absolute; top: 25px; left: -24px; width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 19px; background: var(--surface); color: var(--teal); box-shadow: var(--shadow); }
+    .equipment-badge svg { width: 27px; height: 27px; }
+    .about-copy h2 { max-width: 500px; }
+    .about-copy > p:not(.section-label) { color: var(--muted); }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 20px; margin: 27px 0 31px; }
+    .about-point { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; }
+    .check { width: 22px; height: 22px; display: grid; flex: 0 0 22px; place-items: center; border-radius: 50%; background: var(--mint); color: var(--teal); font-size: 12px; }
+
+    .services-section { background: var(--surface-soft); }
+    .services-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .services-top .section-head { margin-bottom: 42px; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .service-card { position: relative; min-height: 222px; padding: 23px; overflow: hidden; border: 1px solid var(--line); border-radius: 21px; background: var(--surface); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; transform-style: preserve-3d; }
+    .service-card:hover { border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); box-shadow: var(--shadow); transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-5px); }
+    .service-card::after { position: absolute; width: 115px; height: 115px; right: -42px; bottom: -48px; border-radius: 50%; background: var(--mint); opacity: .55; content: ""; }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 16px; background: var(--surface-soft); color: var(--teal); }
+    .service-icon svg { width: 24px; height: 24px; }
+    .service-card h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: -.035em; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .service-link { position: absolute; z-index: 1; top: 24px; right: 21px; color: var(--muted); text-decoration: none; }
+
+    .reasons-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 80px; }
+    .reason-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .reason { min-height: 136px; padding: 19px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .reason svg { width: 23px; height: 23px; margin-bottom: 11px; color: var(--teal); }
+    .reason strong { display: block; margin-bottom: 4px; font: 700 13px "Manrope", sans-serif; }
+    .reason span { color: var(--muted); font-size: 11px; }
+    .reasons-copy h2 { max-width: 460px; }
+    .reasons-copy > p:not(.section-label) { color: var(--muted); }
+    .doctor-card { display: flex; align-items: center; gap: 15px; margin-top: 26px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .doctor-card img { width: 55px; height: 55px; border-radius: 15px; object-fit: cover; }
+    .doctor-card strong { display: block; font: 700 13px "Manrope", sans-serif; }
+    .doctor-card small { color: var(--muted); font-size: 11px; }
+    .doctor-check { margin-left: auto; color: var(--teal); }
+
+    .gallery-section { background: var(--surface-soft); }
+    .gallery-header { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
+    .gallery-header .section-head { margin-bottom: 38px; }
+    .gallery-grid { display: grid; grid-template-columns: 1.1fr .9fr .9fr; gap: 15px; }
+    .gallery-card { position: relative; min-height: 270px; overflow: hidden; border-radius: 22px; background: var(--blue); }
+    .gallery-card img { width: 100%; height: 100%; min-height: 270px; object-fit: cover; transition: transform .5s ease; }
+    .gallery-card:hover img { transform: scale(1.05); }
+    .gallery-card::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(9 35 33 / 62%)); content: ""; }
+    .gallery-caption { position: absolute; z-index: 1; right: 18px; bottom: 18px; left: 18px; color: white; }
+    .gallery-caption span { display: inline-block; margin-bottom: 4px; padding: 3px 8px; border-radius: 99px; background: rgb(255 255 255 / 20%); font-size: 9px; backdrop-filter: blur(8px); }
+    .gallery-caption strong { display: block; font: 700 15px "Manrope", sans-serif; }
+    .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; margin-top: 29px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+    .before-after h3 { margin: 0 0 7px; font-size: 17px; }
+    .before-after p { margin: 0; color: var(--muted); font-size: 12px; }
+    .slider-wrap { position: relative; height: 210px; overflow: hidden; border-radius: 15px; background: #e3ebe9; }
+    .slider-image { position: absolute; inset: 0; background-position: center; background-size: cover; }
+    .slider-after { background-image: url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=80"); }
+    .slider-before { width: 50%; border-right: 3px solid white; background-image: url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=80"); filter: saturate(.35) brightness(.77); }
+    .slider-before::after { position: absolute; inset: 0; background: rgb(46 48 47 / 26%); content: ""; }
+    .slider-tag { position: absolute; z-index: 1; top: 12px; padding: 4px 9px; border-radius: 99px; background: rgb(255 255 255 / 88%); color: #24383a; font-size: 10px; font-weight: 700; }
+    .slider-tag.before { left: 12px; }
+    .slider-tag.after { right: 12px; }
+    .slider-wrap input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .slider-instruction { position: absolute; right: 10px; bottom: 10px; z-index: 1; padding: 4px 8px; border-radius: 99px; background: rgb(255 255 255 / 86%); color: #24383a; font-size: 9px; pointer-events: none; }
+    .slider-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; pointer-events: none; }
+    .slider-knob { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid white; border-radius: 50%; background: var(--teal); color: white; transform: translate(-50%, -50%); }
+
+    .testimonial-carousel { position: relative; }
+    .testimonial-viewport { overflow: hidden; }
+    .testimonial-grid { display: flex; gap: 16px; transition: transform .65s ease; }
+    .review-card { flex: 0 0 calc((100% - 32px) / 3); padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .carousel-controls { display: flex; justify-content: flex-end; margin-top: 15px; }
+    .carousel-toggle { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .review-top { display: flex; align-items: center; gap: 11px; margin-bottom: 17px; }
+    .review-top img { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
+    .review-top strong { display: block; font: 700 13px "Manrope", sans-serif; }
+    .review-top small { color: var(--muted); font-size: 10px; }
+    .google-mark { width: 18px; height: 18px; margin-left: auto; color: #4285f4; font-weight: 800; }
+    .review-card .stars { margin-bottom: 9px; }
+    .review-card blockquote { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .reviews-foot { display: flex; justify-content: center; margin-top: 28px; color: var(--muted); font-size: 11px; }
+
+    .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 85px; }
+    .faq-intro h2 { max-width: 360px; }
+    .faq-intro p:not(.section-label) { color: var(--muted); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; border: 0; background: transparent; text-align: left; cursor: pointer; font: 700 14px "Manrope", sans-serif; }
+    .faq-question span:last-child { color: var(--teal); font-size: 20px; transition: transform .2s ease; }
+    .faq-question[aria-expanded="true"] span:last-child { transform: rotate(45deg); }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .faq-answer > div { overflow: hidden; }
+    .faq-answer p { max-width: 620px; margin: 0; padding: 0 35px 19px 0; color: var(--muted); font-size: 13px; }
+    .faq-question[aria-expanded="true"] + .faq-answer { grid-template-rows: 1fr; }
+
+    .contact-section { padding: 80px 0; background: var(--surface-soft); }
+    .contact-panel { display: grid; grid-template-columns: .95fr 1.05fr; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); }
+    .contact-info { position: relative; overflow: hidden; padding: 42px; background: var(--teal); color: white; }
+    .contact-info::after { position: absolute; width: 280px; height: 280px; right: -100px; bottom: -140px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 50%; box-shadow: 0 0 0 30px rgb(255 255 255 / 5%), 0 0 0 65px rgb(255 255 255 / 4%); content: ""; }
+    .contact-info .section-label { color: #c1e9e2; }
+    .contact-info h2 { max-width: 390px; font-size: 40px; }
+    .contact-info > p { max-width: 380px; color: rgb(255 255 255 / 78%); font-size: 13px; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 13px; margin-top: 25px; }
+    .contact-detail > svg { width: 19px; height: 19px; flex: 0 0 19px; color: #b7e7de; }
+    .contact-detail strong { display: block; font-size: 12px; }
+    .contact-detail span, .contact-detail a { color: rgb(255 255 255 / 75%); font-size: 11px; text-decoration: none; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 42px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 45px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--page); color: var(--text); font-size: 12px; }
+    .field textarea { min-height: 87px; resize: vertical; }
+    .form-note { grid-column: 1/-1; margin: -4px 0 0; color: var(--muted); font-size: 10px; }
+    .contact-form .button { width: fit-content; }
+    .map-frame { height: 235px; margin-top: 16px; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; filter: saturate(.7); }
+
+    .site-footer { padding: 60px 0 22px; background: #132d30; color: white; }
+    .footer-grid { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: 42px; padding-bottom: 42px; }
+    .site-footer .brand-name { color: white; }
+    .footer-about p { max-width: 260px; margin: 17px 0; color: #a8c0bd; font-size: 12px; }
+    .socials { display: flex; gap: 9px; }
+    .socials a { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 20%); border-radius: 50%; color: #d8e9e6; text-decoration: none; font-size: 11px; font-weight: 700; }
+    .footer-col h3 { margin: 3px 0 17px; font: 700 12px "Manrope", sans-serif; }
+    .footer-col a, .footer-col p { display: block; margin: 0 0 10px; color: #a8c0bd; font-size: 11px; text-decoration: none; }
+    .footer-col a:hover { color: white; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 14%); color: #9bb2b0; font-size: 10px; }
+    .whatsapp {
+      position: fixed; z-index: 19; right: 22px; bottom: 22px; width: 54px; height: 54px; display: grid; place-items: center;
+      border: 3px solid var(--page); border-radius: 50%; background: #25a66a; color: white; box-shadow: 0 8px 24px rgb(0 0 0 / 20%); text-decoration: none;
+      transition: transform .2s ease;
+    }
+    .whatsapp:hover { transform: translateY(-3px) scale(1.04); }
+    .whatsapp svg { width: 24px; height: 24px; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes toothTurn { 0%, 100% { transform: rotateY(-18deg) rotateZ(-5deg); } 50% { transform: rotateY(18deg) rotateZ(5deg); } }
+    @keyframes pulse { 0%, 100% { opacity: .5; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.12); } }
+    @media (max-width: 980px) {
+      .nav { gap: 14px; }
+      .nav a { font-size: 11px; }
+      .header-inner { gap: 14px; }
+      .header-actions .button { display: none; }
+      .hero-grid { gap: 30px; }
+      .hero-visual { min-height: 450px; }
+      .about-grid, .reasons-grid { gap: 48px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .section { padding: 74px 0; }
+      .site-header { height: 68px; }
+      .menu-toggle { display: grid; }
+      .header-inner { gap: 10px; }
+      .nav { position: absolute; top: 67px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 16px; border-bottom: 1px solid var(--line); background: var(--page); box-shadow: var(--shadow); }
+      .nav.open { display: grid; }
+      .nav a { padding: 11px 8px; font-size: 13px; }
+      .header-actions { margin-left: auto; }
+      .hero { padding: 35px 0 53px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 15px; }
+      .hero-copy { padding: 8px 0 0; }
+      .hero h1 { max-width: 520px; font-size: clamp(43px, 11vw, 62px); }
+      .hero-copy > p { font-size: 14px; }
+      .hero-proof { margin-top: 24px; }
+      .hero-visual { min-height: min(111vw, 480px); }
+      .hero-photo { inset: 10px 10px 10px; border-radius: 47% 47% 23px 23px / 38% 38% 23px 23px; }
+      .float-card.rating { top: 44px; left: 0; }
+      .float-card.care { right: 0; bottom: 46px; }
+      .hero-caption { bottom: 33px; left: 30px; }
+      .tooth-orbit { width: 85px; height: 85px; }
+      .tooth-orbit svg { width: 48px; height: 48px; }
+      .hero-bottom { display: block; margin-top: 18px; }
+      .partner-words { justify-content: space-between; margin-top: 14px; font-size: 10px; }
+      .trust-inner { grid-template-columns: 1fr 1fr; gap: 18px 10px; }
+      .trust-item { justify-content: flex-start; }
+      .trust-item strong { font-size: 20px; }
+      .about-grid, .reasons-grid, .faq-layout { grid-template-columns: 1fr; gap: 38px; }
+      .about-visual { min-height: 370px; }
+      .about-main { right: 38px; bottom: 28px; }
+      .about-note { width: 175px; padding: 15px; }
+      .about-note strong { font-size: 27px; }
+      .equipment-badge { left: -7px; }
+      .services-top, .gallery-header { display: block; }
+      .services-top .section-head, .gallery-header .section-head { margin-bottom: 25px; }
+      .service-grid { gap: 11px; }
+      .service-card { min-height: 204px; padding: 17px; }
+      .service-icon { width: 42px; height: 42px; margin-bottom: 18px; }
+      .service-card h3 { font-size: 13px; }
+      .service-card p { font-size: 11px; }
+      .reasons-grid { gap: 30px; }
+      .reason { min-height: 125px; padding: 15px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .gallery-card { min-height: 215px; }
+      .gallery-card:first-child { grid-column: 1 / -1; }
+      .gallery-card img { min-height: 215px; }
+      .before-after { grid-template-columns: 1fr; padding: 17px; }
+      .slider-wrap { height: 180px; }
+      .testimonial-grid { gap: 12px; }
+      .review-card { flex-basis: 100%; padding: 19px; }
+      .faq-layout { gap: 10px; }
+      .contact-section { padding: 56px 0; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .contact-info, .contact-form { padding: 28px; }
+      .contact-info h2 { font-size: 34px; }
+      .map-frame { height: 190px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-about { grid-column: 1 / -1; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand-name { font-size: 15px; }
+      .theme-toggle, .menu-toggle { width: 36px; height: 36px; }
+      .hero-ctas .button { min-height: 46px; padding: 0 16px; font-size: 12px; }
+      .float-card { padding: 10px; }
+      .float-icon { width: 34px; height: 34px; }
+      .float-card strong { font-size: 12px; }
+      .float-card small { font-size: 9px; }
+      .about-points { grid-template-columns: 1fr; gap: 12px; }
+      .contact-form { grid-template-columns: 1fr; }
+      .field.full, .form-note { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "SmileCraft Dental Care",
+    "description": "Advanced, patient-first dental care in New Delhi, India.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Delhi",
+      "addressCountry": "IN"
+    },
+    "areaServed": "New Delhi"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="SmileCraft Dental Care home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.3 3.8c1.8-.7 3.1.4 4.7.4s2.9-1.1 4.7-.4c2.4.9 3.1 3.4 2.4 6.1-.6 2.2-1.7 4.3-2.2 6.4-.5 2-1.1 4-2.5 4-.9 0-1.3-1.2-1.7-2.6-.3-1.2-.5-2.4-1.2-2.4s-.9 1.2-1.2 2.4c-.4 1.4-.8 2.6-1.7 2.6-1.4 0-2-2-2.5-4-.5-2.1-1.6-4.2-2.2-6.4-.7-2.7 0-5.2 2.4-6.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7.6c1-.5 1.8-.2 3 .1 1.2-.3 2-.6 3-.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">SmileCraft<span>.</span></span>
+      </a>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About us</a><a href="#treatments">Treatments</a><a href="#gallery">Smile gallery</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <a class="button" href="#contact">Book a visit <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="availability"><i aria-hidden="true"></i> Your new dental home in New Delhi</div>
+            <h1>Advanced Dental Care in <em>New Delhi</em>.</h1>
+            <p>Creating confident smiles with world-class dental treatments and cutting-edge technology.</p>
+            <div class="hero-ctas">
+              <a class="button" href="#contact">Book appointment <span aria-hidden="true">↗</span></a>
+              <a class="button outline" href="tel:+911100000000">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.5H4.8c-.8 0-1.4.6-1.3 1.4.7 8.5 7.5 15.3 16 16 .8.1 1.4-.5 1.4-1.3v-2.4c0-.7-.5-1.2-1.2-1.3l-3.1-.5c-.5-.1-1 .1-1.3.5l-1.2 1.5a15.4 15.4 0 0 1-6-6l1.5-1.2c.4-.3.6-.8.5-1.3l-.5-3.1c-.1-.7-.6-1.2-1.4-1.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                Call now
+              </a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&h=80&q=75" alt="">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=75" alt="">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=80&h=80&q=75" alt="">
+              </div>
+              <div class="proof-copy"><span class="stars" aria-hidden="true">✦ ✦ ✦</span><small>Thoughtful care, every visit</small></div>
+            </div>
+          </div>
+          <div class="hero-visual reveal" data-parallax>
+            <div class="hero-photo">
+              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Bright, modern dental clinic with welcoming treatment rooms" fetchpriority="high">
+              <div class="hero-caption"><small>A little more care, every day</small><strong>Welcome to better dentistry.</strong></div>
+            </div>
+            <div class="float-card rating"><span class="float-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><strong>Made for you</strong><small>Personalised dental care</small></span></div>
+            <div class="float-card care"><span class="float-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-8-4.4-8-11.1A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 8 2.9C20 16.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12h2l1.2-2.2 1.5 4.3 1.1-2.1h1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Gentle by design</strong><small>Care that puts you first</small></span></div>
+            <div class="tooth-orbit" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M19 11c5-2 8 1 13 1s8-3 13-1c7 2 9 10 7 18-2 7-5 12-6 18-1 5-3 10-7 10-3 0-4-3-5-7-1-3-1-6-2-6s-1 3-2 6c-1 4-2 7-5 7-4 0-6-5-7-10-1-6-4-11-6-18-2-8 0-16 7-18Z" fill="url(#tooth)" stroke="#fff" stroke-width="2"/><defs><linearGradient id="tooth" x1="20" y1="8" x2="46" y2="56"><stop stop-color="#fff"/><stop offset="1" stop-color="#c5e7e1"/></linearGradient></defs></svg></div>
+            <span class="hero-spark spark-one" aria-hidden="true">✳</span><span class="hero-spark spark-two" aria-hidden="true">✦</span>
+          </div>
+        </div>
+        <div class="hero-bottom"><p>Trusted care. Thoughtful technology.</p><div class="partner-words" aria-label="Our approach"><span>Thoughtful care</span><span>Modern dentistry</span><span>Clear options</span><span>New Delhi</span></div></div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="Clinic highlights">
+      <div class="wrap trust-inner">
+        <div class="trust-item"><strong>15+</strong><span>years of experience</span></div>
+        <div class="trust-item"><strong>Modern</strong><span>technology, used thoughtfully</span></div>
+        <div class="trust-item"><strong>Gentle</strong><span>care at every visit</span></div>
+        <div class="trust-item"><strong>Personal</strong><span>plans made around you</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-visual reveal">
+          <div class="about-main"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=85" alt="Dentist providing attentive, modern patient care" loading="lazy"></div>
+          <div class="equipment-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5v5a3 3 0 0 0 6 0v-5M10 11.5v4a5 5 0 0 0 10 0v-2M5 3.5h4m-1 0v3m5-3h4m-2 0v3M20 11v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div class="about-note"><strong>Care, reimagined.</strong><span>Thoughtful dentistry, made for the way you live.</span></div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="section-label">A better kind of dental visit</p>
+          <h2>Care that feels as good as your smile.</h2>
+          <p>We believe a great dental experience starts with listening. At SmileCraft, modern technology meets a gentle, personal approach—so you can feel informed, comfortable and confident at every step.</p>
+          <p>Right here in New Delhi, our team makes exceptional dental care feel refreshingly simple, from your first hello to your brightest smile.</p>
+          <div class="about-points">
+            <div class="about-point"><span class="check" aria-hidden="true">✓</span>Personalised treatment plans</div>
+            <div class="about-point"><span class="check" aria-hidden="true">✓</span>Clear, honest guidance</div>
+            <div class="about-point"><span class="check" aria-hidden="true">✓</span>Comfort-first appointments</div>
+            <div class="about-point"><span class="check" aria-hidden="true">✓</span>Modern digital technology</div>
+          </div>
+          <a class="button" href="#contact">Get to know us <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="treatments">
+      <div class="wrap">
+        <div class="services-top">
+          <div class="section-head"><p class="section-label">Care for every kind of smile</p><h2>Small details. Big reasons to smile.</h2><p class="section-intro">From everyday check-ups to a whole new smile, thoughtful care is always within reach.</p></div>
+          <a class="button outline" href="#contact">Explore all treatments <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about dental implants">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3.5v6m8-6v6M6 9.5h12M8 13h8m-7 3h6m-5 3h4M7 9.5l1 10m9-10-1 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Dental Implants</h3><p>Natural-looking, lasting replacements designed around you.</p></article>
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about root canal treatment">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c-3.4 0-6 2.5-6 6 0 3.1 1.4 5.6 2.2 8.7.3 1.3.9 2.3 1.8 2.3 1.1 0 1.2-3.2 2-3.2s.9 3.2 2 3.2c.9 0 1.5-1 1.8-2.3.8-3.1 2.2-5.6 2.2-8.7 0-3.5-2.6-6-6-6Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v7m-2.5-3.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Root Canal Care</h3><p>Gentle treatment to keep your natural tooth right where it belongs.</p></article>
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about teeth whitening">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 12 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15ZM5 15l.8 1.7L7.5 17l-1.7.8L5 19.5l-.8-1.7L2.5 17l1.7-.3L5 15Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div><h3>Teeth Whitening</h3><p>A brighter, confident smile with professional whitening.</p></article>
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about Invisalign">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5c3.5-2 10.5-2 14 0v13c-3.5 2-10.5 2-14 0v-13Z" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9h9m-9 3h9m-9 3h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Invisalign®</h3><p>Clear, comfortable aligners that fit your life and your smile.</p></article>
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about braces">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h14v12H5z" stroke="currentColor" stroke-width="1.6"/><path d="M5 10h14m-10-4v12m6-12v12M8 10v4h2v-4m4 0v4h2v-4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Braces</h3><p>Modern orthodontic options for a straighter, healthier smile.</p></article>
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about a smile makeover">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2 4.2 5 6.3 8 6.3s6-2.1 8-6.3M7 10.5c.8-.8 1.8-.8 2.6 0m4.8 0c.8-.8 1.8-.8 2.6 0M12 3v3m-7-1 2 2m12-2-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Smile Makeover</h3><p>Your goals, your features, your one-of-a-kind smile plan.</p></article>
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about pediatric dentistry">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-3.8-7-9.5a4.2 4.2 0 0 1 7-2.3 4.2 4.2 0 0 1 7 2.3c0 5.7-7 9.5-7 9.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12h.1m5.8 0h.1M9.5 15c1.3 1.3 3.7 1.3 5 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Little Smiles</h3><p>Friendly, feel-good dental visits for our youngest patients.</p></article>
+          <article class="service-card reveal"><a class="service-link" href="#contact" aria-label="Ask about cosmetic dentistry">↗</a><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c1.7 4 4.3 6 8 6s6.3-2 8-6c-2.2-1.6-4.8-2.4-8-2.4S6.2 11.4 4 13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12v4m3-4v5m3-5v4M7 6l1 2m8-2-1 2m-3-5v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div><h3>Cosmetic Dentistry</h3><p>Subtle refinements that bring out the best in your smile.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap reasons-grid">
+        <div class="reason-list">
+          <div class="reason reveal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.9 8.1 7 10 4.1-1.9 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>15+ years' experience</strong><span>Trusted expertise, thoughtful care.</span></div>
+          <div class="reason reveal"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9l8-5 8 5v10M8 19v-6h8v6M9 9h.01M15 9h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Technology that helps</strong><span>Modern tools for precise treatment.</span></div>
+          <div class="reason reveal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-8-4.4-8-11.1A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 8 2.9C20 16.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12h2l1.2-2.2 1.5 4.3 1.1-2.1h1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><strong>Gentle, comfort-first care</strong><span>We make time for your questions.</span></div>
+          <div class="reason reveal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m6-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><strong>Clear, fair pricing</strong><span>Know your options before we begin.</span></div>
+          <div class="reason reveal"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13a8 8 0 1 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 13v6h4v-6H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Here when you need us</strong><span>Reach out for urgent dental concerns.</span></div>
+          <div class="reason reveal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7v5c0 4.3 3.5 7.8 8 9 4.5-1.2 8-4.7 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><strong>Specialist-led team</strong><span>Expert hands, one caring team.</span></div>
+        </div>
+        <div class="reasons-copy reveal">
+          <p class="section-label">The SmileCraft difference</p>
+          <h2>Good dentistry is about more than teeth.</h2>
+          <p>It’s about feeling heard, understanding your choices and leaving with confidence. We’ve designed every detail of your visit around you.</p>
+          <div class="doctor-card"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=120&h=120&q=80" alt="Portrait of the SmileCraft lead dentist" loading="lazy"><div><strong>Meet your care team</strong><small>Experienced specialists, here for you</small></div><span class="doctor-check" aria-hidden="true">✦</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="wrap">
+        <div class="gallery-header">
+          <div class="section-head"><p class="section-label">Real care, radiant results</p><h2>A little look at what’s possible.</h2><p class="section-intro">Every smile is different. These are the kinds of results thoughtful care can help create.</p></div>
+          <a class="button outline" href="#contact">Start your smile story <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=80" alt="A patient sharing a bright, confident smile" loading="lazy"><div class="gallery-caption"><span>SMILE MAKEOVER</span><strong>A brighter kind of confidence</strong></div></article>
+          <article class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" alt="Modern dental treatment and care" loading="lazy"><div class="gallery-caption"><span>RESTORATIVE CARE</span><strong>Made to feel like you</strong></div></article>
+          <article class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" alt="Dental team preparing a personalised treatment" loading="lazy"><div class="gallery-caption"><span>GENTLE DENTISTRY</span><strong>Comfort at every step</strong></div></article>
+        </div>
+        <div class="before-after reveal">
+          <div><p class="section-label">Interactive demo</p><h3>See the smile from both sides.</h3><p>Demo imagery for the slider preview. Replace with consented patient photos before publishing.</p></div>
+          <div class="slider-wrap" aria-label="Before and after smile comparison">
+            <div class="slider-image slider-after"></div><div class="slider-image slider-before"></div>
+            <span class="slider-tag before">BEFORE</span><span class="slider-tag after">AFTER</span>
+            <div class="slider-line" aria-hidden="true"><span class="slider-knob">↔</span></div>
+            <input id="smile-slider" type="range" min="8" max="92" value="50" aria-label="Drag to compare before and after">
+            <span class="slider-instruction">Drag to compare</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials">
+      <div class="wrap">
+        <div class="section-head"><p class="section-label">Kind words, happy smiles</p><h2>We’re glad you’re here.</h2><p class="section-intro">The best part of what we do? Helping people feel good about their dental care.</p></div>
+        <div class="testimonial-carousel">
+          <div class="testimonial-viewport" role="region" aria-label="Patient testimonials" aria-roledescription="carousel">
+            <div class="testimonial-grid">
+              <article class="review-card"><div class="review-top"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=75" alt="" loading="lazy"><div><strong>Sample patient</strong><small>Review content · New Delhi</small></div><span class="google-mark" aria-hidden="true">G</span></div><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“The team made me feel comfortable from the moment I walked in. Everything was explained so clearly, and I feel confident about my smile.”</blockquote></article>
+              <article class="review-card"><div class="review-top"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=75" alt="" loading="lazy"><div><strong>Sample patient</strong><small>Review content · New Delhi</small></div><span class="google-mark" aria-hidden="true">G</span></div><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“Really thoughtful care and a lovely clinic. The whole experience felt easy, and the results are better than I hoped for.”</blockquote></article>
+              <article class="review-card"><div class="review-top"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&h=100&q=75" alt="" loading="lazy"><div><strong>Sample patient</strong><small>Review content · New Delhi</small></div><span class="google-mark" aria-hidden="true">G</span></div><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“Everyone is kind, professional and genuinely focused on making you feel at ease.”</blockquote></article>
+            </div>
+          </div>
+          <div class="carousel-controls"><button class="carousel-toggle" type="button" aria-pressed="false">Pause reviews</button></div>
+        </div>
+        <div class="reviews-foot">Sample review content · Replace with verified, consented patient feedback before publishing</div>
+        <div class="reviews-foot">★★★★★ &nbsp; Patient experiences that make us smile</div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap faq-layout">
+        <div class="faq-intro"><p class="section-label">A few helpful answers</p><h2>Questions? We’re all ears.</h2><p>Still wondering about something? Our friendly team is just a message away.</p><a class="button outline" href="#contact">Ask us anything <span aria-hidden="true">↗</span></a></div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>How do I book my first appointment?</span><span aria-hidden="true">+</span></button><div class="faq-answer"><div><p>Use the booking form below or call our team. We’ll find a time that works for you and answer any questions before your visit.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>What should I expect at my first visit?</span><span aria-hidden="true">+</span></button><div class="faq-answer"><div><p>We’ll get to know you, listen to what’s on your mind and take time to understand your dental health. You’ll leave with a clear picture of your options and next steps.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Do you offer clear aligners and cosmetic treatments?</span><span aria-hidden="true">+</span></button><div class="faq-answer"><div><p>Yes. We offer Invisalign® and a range of cosmetic treatments. Your dentist can help you explore which options best suit your smile and goals.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Can I get help with urgent dental concerns?</span><span aria-hidden="true">+</span></button><div class="faq-answer"><div><p>Please call us as soon as you can. Our team will talk through your concerns and help you find the most appropriate next step.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>How much will my treatment cost?</span><span aria-hidden="true">+</span></button><div class="faq-answer"><div><p>Costs depend on your needs and treatment plan. We’ll discuss fees and available options with you clearly before any treatment begins.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div class="contact-info">
+            <p class="section-label">Let’s make you smile</p><h2>Your next chapter starts here.</h2>
+            <p>Tell us a little about what you need. We’ll be in touch to help you find the right appointment.</p>
+            <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg><div><strong>Find us</strong><span>New Delhi, India<br>Exact clinic address to be confirmed</span></div></div>
+            <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.5H4.8c-.8 0-1.4.6-1.3 1.4.7 8.5 7.5 15.3 16 16 .8.1 1.4-.5 1.4-1.3v-2.4c0-.7-.5-1.2-1.2-1.3l-3.1-.5c-.5-.1-1 .1-1.3.5l-1.2 1.5a15.4 15.4 0 0 1-6-6l1.5-1.2c.4-.3.6-.8.5-1.3l-.5-3.1c-.1-.7-.6-1.2-1.4-1.2Z" stroke="currentColor" stroke-width="1.5"/></svg><div><strong>Call the clinic</strong><a href="tel:+911100000000">+91 11 0000 0000 (replace with clinic number)</a></div></div>
+            <div class="contact-detail"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div><strong>Write to us</strong><a href="mailto:hello@smilecraft.example">hello@smilecraft.example (update before launch)</a></div></div>
+          </div>
+          <form class="contact-form" id="appointment-form">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="e.g. Aanya Sharma" required></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" required></div>
+            <div class="field"><label for="service">What can we help with?</label><select id="service" name="service" required><option value="" selected disabled>Select a treatment</option><option>Dental check-up</option><option>Dental implants</option><option>Root canal care</option><option>Teeth whitening</option><option>Invisalign® / braces</option><option>Smile makeover</option><option>Other / not sure</option></select></div>
+            <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
+            <div class="field full"><label for="message">Anything else we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="message" name="message" placeholder="Share a little about what you're looking for…"></textarea></div>
+            <p class="form-note">Your details are only used to respond to your appointment request.</p>
+            <button class="button" type="submit">Request an appointment <span aria-hidden="true">↗</span></button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="map-frame"><iframe title="Map of New Delhi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=New%20Delhi%2C%20India&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.3 3.8c1.8-.7 3.1.4 4.7.4s2.9-1.1 4.7-.4c2.4.9 3.1 3.4 2.4 6.1-.6 2.2-1.7 4.3-2.2 6.4-.5 2-1.1 4-2.5 4-.9 0-1.3-1.2-1.7-2.6-.3-1.2-.5-2.4-1.2-2.4s-.9 1.2-1.2 2.4c-.4 1.4-.8 2.6-1.7 2.6-1.4 0-2-2-2.5-4-.5-2.1-1.6-4.2-2.2-6.4-.7-2.7 0-5.2 2.4-6.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="brand-name">SmileCraft<span>.</span></span></a><p>Thoughtful dentistry for brighter days and more confident smiles.</p><div class="socials"><a href="#contact" aria-label="Instagram">ig</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="LinkedIn">in</a></div></div>
+        <div class="footer-col"><h3>Explore</h3><a href="#about">About us</a><a href="#treatments">Treatments</a><a href="#gallery">Smile gallery</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQs</a></div>
+        <div class="footer-col"><h3>Our treatments</h3><a href="#treatments">Dental implants</a><a href="#treatments">Root canal care</a><a href="#treatments">Teeth whitening</a><a href="#treatments">Invisalign®</a><a href="#treatments">Smile makeover</a></div>
+        <div class="footer-col"><h3>Come say hello</h3><p>New Delhi, India</p><a href="tel:+911100000000">+91 11 0000 0000</a><p>Mon – Sat · 9:00 am – 7:00 pm<br>Sunday · By appointment</p><a href="#contact">Get directions ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> SmileCraft Dental Care. All rights reserved.</span><span>Made with care in New Delhi.</span></div>
+    </div>
+  </footer>
+  <a class="whatsapp" href="https://wa.me/911100000000?text=Hello%20SmileCraft%2C%20I%27d%20like%20to%20book%20an%20appointment." aria-label="Chat with SmileCraft on WhatsApp" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.2-4A8.2 8.2 0 1 1 20.2 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.3-.1.5.4.7 1 1.3 1.7 1.7.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .3-.2 1.1-.7 1.4-.5.4-1.1.5-1.8.3-.8-.2-1.8-.7-2.8-1.6-1.3-1.1-2.1-2.4-2.4-3.3-.3-.8-.1-1.5.3-2Z" fill="currentColor"/></svg>
+  </a>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.querySelector(".theme-toggle");
+      const menuButton = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".nav");
+      const savedTheme = localStorage.getItem("smilecraft-theme");
+      if (savedTheme === "light" || savedTheme === "dark") root.dataset.theme = savedTheme;
+
+      function updateThemeButton() {
+        const dark = root.dataset.theme === "dark";
+        themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        themeButton.title = dark ? "Switch to light mode" : "Switch to dark mode";
+        themeButton.querySelector(".moon-icon").hidden = dark;
+        themeButton.querySelector(".sun-icon").hidden = !dark;
+      }
+      updateThemeButton();
+      themeButton.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("smilecraft-theme", root.dataset.theme);
+        updateThemeButton();
+      });
+
+      menuButton.addEventListener("click", () => {
+        const expanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!expanded));
+        menuButton.setAttribute("aria-label", expanded ? "Open navigation menu" : "Close navigation menu");
+        nav.classList.toggle("open", !expanded);
+      });
+      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+      }));
+
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(item => revealObserver.observe(item));
+
+      const slider = document.querySelector("#smile-slider");
+      slider.addEventListener("input", () => {
+        const value = `${slider.value}%`;
+        document.querySelector(".slider-before").style.width = value;
+        document.querySelector(".slider-line").style.left = value;
+      });
+
+      document.querySelectorAll(".faq-question").forEach(button => {
+        button.addEventListener("click", () => {
+          const opening = button.getAttribute("aria-expanded") !== "true";
+          document.querySelectorAll(".faq-question").forEach(item => item.setAttribute("aria-expanded", "false"));
+          button.setAttribute("aria-expanded", String(opening));
+        });
+      });
+
+      const reviewTrack = document.querySelector(".testimonial-grid");
+      const reviewCards = [...reviewTrack.children];
+      const reviewPause = document.querySelector(".carousel-toggle");
+      let reviewIndex = 0;
+      let reviewsPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reviewsPaused) {
+        reviewPause.setAttribute("aria-pressed", "true");
+        reviewPause.textContent = "Play reviews";
+      }
+      reviewCards.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.setAttribute("inert", "");
+        reviewTrack.append(clone);
+      });
+      function moveReviews() {
+        const card = reviewCards[0];
+        const gap = parseFloat(getComputedStyle(reviewTrack).gap) || 0;
+        reviewTrack.style.transform = `translateX(-${reviewIndex * (card.getBoundingClientRect().width + gap)}px)`;
+      }
+      reviewTrack.addEventListener("transitionend", () => {
+        if (reviewIndex === reviewCards.length) {
+          reviewTrack.style.transition = "none";
+          reviewIndex = 0;
+          moveReviews();
+          requestAnimationFrame(() => { reviewTrack.style.transition = ""; });
+        }
+      });
+      window.addEventListener("resize", moveReviews);
+      reviewPause.addEventListener("click", () => {
+        reviewsPaused = !reviewsPaused;
+        reviewPause.setAttribute("aria-pressed", String(reviewsPaused));
+        reviewPause.textContent = reviewsPaused ? "Play reviews" : "Pause reviews";
+      });
+      window.setInterval(() => {
+        if (reviewsPaused || document.hidden) return;
+        reviewIndex += 1;
+        moveReviews();
+      }, 5000);
+
+      const form = document.querySelector("#appointment-form");
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const message = [
+          "Hello SmileCraft Dental Care, I'd like to request an appointment.",
+          `Name: ${data.get("name")}`,
+          `Phone: ${data.get("phone")}`,
+          `Treatment: ${data.get("service")}`,
+          data.get("date") ? `Preferred date: ${data.get("date")}` : "",
+          data.get("message") ? `Note: ${data.get("message")}` : ""
+        ].filter(Boolean).join("\n");
+        const status = document.querySelector("#form-status");
+        status.textContent = "Opening WhatsApp with your appointment request…";
+        window.open(`https://wa.me/911100000000?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.querySelector("#year").textContent = new Date().getFullYear();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+        const visual = document.querySelector("[data-parallax]");
+        visual.addEventListener("pointermove", event => {
+          const bounds = visual.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - .5;
+          const y = (event.clientY - bounds.top) / bounds.height - .5;
+          visual.style.transform = `perspective(1000px) rotateY(${x * 3}deg) rotateX(${-y * 3}deg)`;
+        });
+        visual.addEventListener("pointerleave", () => { visual.style.transform = ""; });
+      }
+    })();
+  </script>
+</body>
+</html>
